@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0",
+    "changes": [
+      "Aviso al iniciar cuando hay una versión nueva, con sus novedades y la opción de actualizar ahora, más tarde u omitirla.",
+      "Códigos de descarga LX3 para catálogos cifrados alojados en Catbox.",
+      "Elegir recursos por idioma, tipo o uno a uno antes de descargar; solo se instala lo marcado.",
+      "Recursos cifrados por partes, con verificación de cada archivo y descarga reanudable."
+    ]
+  },
+  {
     "version": "0.6",
     "changes": [
       "Comparar pasajes entre Biblias y resaltar diferencias textuales.",

@@ -56,7 +56,15 @@ struct UpdateStatusView: View {
                 if updater.isBusy { ProgressView().controlSize(.small) }
                 if !updater.status.isEmpty { Text(L(updater.status)).font(.callout).textSelection(.enabled) }
             }
-            if let release = updater.available { Text(release.tag_name).font(.headline) }
+            if let release = updater.available {
+                Text(release.tag_name).font(.headline)
+                if let notes = release.body, !notes.isEmpty {
+                    DisclosureGroup(L("Novedades")) {
+                        ScrollView { ReleaseNotesMarkdownView(markdown: notes).frame(maxWidth: .infinity, alignment: .leading) }
+                            .frame(maxHeight: 220).padding(.top, 6)
+                    }
+                }
+            }
             if let checked = updater.lastChecked {
                 Text(L("Última comprobación") + ": " + checked.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption).foregroundStyle(.secondary)
@@ -93,7 +101,13 @@ struct UpdatePanel: View {
                             .accessibilityIdentifier("downloads.code").disabled(downloads.isBusy)
                             .onSubmit(start)
                         Button(L("Descargar recursos"), action: start)
-                            .disabled(downloads.isBusy || downloads.codeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                            .disabled(downloads.isBusy || downloads.catalog != nil || downloads.codeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    }
+                    if let catalog = downloads.catalog {
+                        Text(catalog.title).font(.headline)
+                        Text(L("Elige los idiomas, tipos o recursos que quieres descargar. Solo se descargará e instalará lo que marques."))
+                            .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        ResourceSelectionView(downloads: downloads, install: installSelection)
                     }
                     if !downloads.status.isEmpty {
                         HStack {
@@ -136,10 +150,14 @@ struct UpdatePanel: View {
                     }
                 }.padding(8)
             }
-        }.padding(20).frame(width: 700).modifier(MacPanelControlPresentation())
+        }.padding(20).frame(width: downloads.catalog == nil ? 700 : 780).modifier(MacPanelControlPresentation())
     }
     private func start() {
         let root = workspace.libraryRoot ?? LibraryPreferences.shared.directory
         downloads.start(in: root) { hidden in workspace.reloadDownloadedResources(at: root, hiddenIDs: hidden) }
+    }
+    private func installSelection() {
+        let root = workspace.libraryRoot ?? LibraryPreferences.shared.directory
+        downloads.installSelection(in: root) { hidden in workspace.reloadDownloadedResources(at: root, hiddenIDs: hidden) }
     }
 }

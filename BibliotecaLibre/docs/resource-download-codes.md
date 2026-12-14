@@ -5,6 +5,10 @@ and installs native `.libron` resources. Repeating a code verifies existing
 packages and skips their downloads. Verified cached objects can repair changed
 packages. A replacement keeps the previous package in `backup/downloads`.
 
+Since v1.0 it also accepts `LX3.` codes for encrypted catalogs hosted on Catbox,
+where the user chooses languages, types or single resources before anything is
+downloaded. See [catbox-resource-catalogs.md](catbox-resource-catalogs.md).
+
 ## Files and responsibilities
 
 - `ResourceDownloadCode`: bounded code parsing and authenticated AES-GCM decoding.

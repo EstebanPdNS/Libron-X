@@ -1,5 +1,23 @@
 # Changelog
 
+## v1.0 — 2026-12-13
+
+First full release. It includes every v0.7 change listed below, which was not published as a separate release.
+
+### Changelog
+
+- Check GitHub for a newer version at launch and show its changelog, with Update Now, Later and Skip This Version.
+- Download, verify, install and relaunch in one step when Update Now is chosen; a staged update is offered again on the next launch.
+- Add LX3 download codes for encrypted resource catalogs hosted on Catbox; the code is the only key that opens them.
+- Choose resources by language, by type within a language or one by one before downloading; only ticked resources and their required companions are installed.
+- Download resources split into several parts, verify every part, chunk and file, and resume an interrupted download.
+- Add `scripts/publish-catbox-catalog.py`, which encrypts each resource with its own key, splits it below Catbox's file limit and issues the download code.
+- Existing LX1 and LX2 download codes keep working.
+
+### Bug reports
+
+[Open an issue](https://github.com/EstebanPdNS/Libron-X/issues/new?template=bug_report.md) with the app version, macOS version, reproduction steps and a screenshot or available logs. Remove private paths and personal content. Do not attach books or license files.
+
 ## v0.7 — 2026-10-29
 
 ### Changelog

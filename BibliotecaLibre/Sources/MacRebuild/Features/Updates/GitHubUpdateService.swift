@@ -73,7 +73,7 @@ actor GitHubUpdateService {
             try Self.run("/usr/bin/ditto", [candidate.path, staged.path])
             try Self.validate(staged, release: release)
         } catch { try? fm.removeItem(at: staged); throw error }
-        let prepared = PreparedUpdate(stagedApp: staged, installedApp: installedApp, workDirectory: root, tag: release.tag_name)
+        let prepared = PreparedUpdate(stagedApp: staged, installedApp: installedApp, workDirectory: root, tag: release.tag_name, notes: release.body)
         do { try prepared.writeHelper() } catch { try? fm.removeItem(at: staged); throw error }
         keep = true
         return prepared

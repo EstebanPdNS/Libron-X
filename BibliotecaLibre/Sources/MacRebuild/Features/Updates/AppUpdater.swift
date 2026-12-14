@@ -8,6 +8,7 @@ import Observation
             defaults.set(channel.rawValue, forKey: "updates.channel")
             generation += 1; task?.cancel(); task = nil; isBusy = false
             available = nil; prepared?.discard(); prepared = nil; defaults.removeObject(forKey: "updates.pending"); status = ""; lastChecked = nil
+            prompt = nil; restartWhenReady = false
         }
     }
     var automaticChecks: Bool { didSet { defaults.set(automaticChecks, forKey: "updates.checks") } }
@@ -18,6 +19,9 @@ import Observation
     private(set) var prepared: PreparedUpdate?
     private(set) var lastChecked: Date?
     var showsPanel = false
+    /// Launch-time suggestion with the release changelog; nil when nothing is pending.
+    var prompt: UpdatePrompt?
+    private(set) var restartWhenReady = false
     var restartAfterInstall = false
     let installedVersion: String
     @ObservationIgnored private let defaults: UserDefaults
@@ -25,6 +29,11 @@ import Observation
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var monitor: Task<Void, Never>?
+    @ObservationIgnored private var promptedTags: Set<String> = []
+    private var skippedTag: String? {
+        get { defaults.string(forKey: "updates.skipped") }
+        set { if let newValue { defaults.set(newValue, forKey: "updates.skipped") } else { defaults.removeObject(forKey: "updates.skipped") } }
+    }
     init(defaults: UserDefaults = .standard, service: GitHubUpdateService = GitHubUpdateService(), bundle: Bundle = .main) {
         self.defaults = defaults; self.service = service
         installedVersion = bundle.object(forInfoDictionaryKey: "LibronXReleaseVersion") as? String ??
@@ -50,14 +59,17 @@ import Observation
     }
     func startMonitoring() {
         guard monitor == nil else { return }
+        // A staged update from an earlier session is offered again at launch.
+        if let prepared, prepared.tag != skippedTag { present(tag: prepared.tag, notes: prepared.notes, url: nil, date: nil) }
         monitor = Task { [weak self] in
             while !Task.isCancelled {
-                if let self, self.automaticChecks { self.check(userInitiated: false) }
+                if let self, self.automaticChecks { self.check(userInitiated: false, announce: true) }
                 do { try await Task.sleep(for: .seconds(21_600)) } catch { return }
             }
         }
     }
-    func check(userInitiated: Bool = true) {
+    /// `announce` is used by automatic checks: a newer release opens the changelog prompt.
+    func check(userInitiated: Bool = true, announce: Bool = false) {
         if userInitiated { showsPanel = true }
         guard !isBusy, prepared == nil else { return }
         guard let installed = ReleaseVersion(installedVersion) else { status = "La versión instalada no es válida."; return }
@@ -71,9 +83,11 @@ import Observation
                 lastChecked = Date()
                 available = GitHubRelease.newest(in: releases, channel: selectedChannel, installed: installed)
                 isBusy = false
-                if available != nil {
+                if let release = available {
                     status = "Hay una actualización disponible."
-                    if automaticInstall { download() }
+                    let skipped = release.tag_name == skippedTag
+                    if announce && !skipped { present(release) }
+                    if automaticInstall && (!skipped || userInitiated) { download() }
                 } else {
                     status = selectedChannel == .stable && !releases.contains(where: { !$0.draft && !$0.prerelease })
                         ? "Todavía no hay versiones Stable publicadas."
@@ -96,19 +110,52 @@ import Observation
                 guard token == generation, !Task.isCancelled else { result.discard(); return }
                 prepared = result; defaults.set(try JSONEncoder().encode(result), forKey: "updates.pending"); isBusy = false
                 status = automaticInstall ? "La actualización se instalará al cerrar Libron-X." : "La actualización está lista para instalar."
+                if restartWhenReady { installAndRestart() }
             } catch {
                 guard token == generation else { return }
-                isBusy = false
+                isBusy = false; restartWhenReady = false
                 if !Task.isCancelled { status = error.localizedDescription }
             }
         }
     }
     func cancel() {
-        generation += 1; task?.cancel(); task = nil; isBusy = false
+        generation += 1; task?.cancel(); task = nil; isBusy = false; restartWhenReady = false
         status = "Actualización cancelada."
+    }
+    // MARK: Launch prompt
+    private func present(_ release: GitHubRelease) {
+        present(tag: release.tag_name, notes: release.body, url: release.html_url, date: release.publishedDate, title: release.name)
+    }
+    private func present(tag: String, notes: String?, url: URL?, date: Date?, title: String? = nil) {
+        guard !promptedTags.contains(tag) else { return }
+        promptedTags.insert(tag)
+        prompt = UpdatePrompt(tag: tag, title: title, notes: notes, releaseURL: url, publishedAt: date)
+    }
+    /// Downloads (when needed), installs and relaunches as soon as the verified bundle is staged.
+    func updateNow() {
+        if skippedTag == prompt?.tag { skippedTag = nil }
+        if prepared != nil { installAndRestart(); return }
+        restartWhenReady = true
+        if !isBusy { download() }
+        if !isBusy && prepared == nil { restartWhenReady = false }
+    }
+    func postpone() {
+        prompt = nil
+        if restartWhenReady && isBusy { restartWhenReady = false }
+    }
+    /// Never prompts again for this release; a staged copy of it is discarded.
+    func skip() {
+        guard let tag = prompt?.tag else { return }
+        skippedTag = tag; prompt = nil
+        if restartWhenReady { cancel() }
+        if let prepared, prepared.tag == tag {
+            prepared.discard(); self.prepared = nil; defaults.removeObject(forKey: "updates.pending")
+            status = "Has omitido esta versión."
+        }
     }
     func installAndRestart() {
         guard prepared != nil else { return }
+        restartWhenReady = false; prompt = nil
         restartAfterInstall = true
         NSApplication.shared.terminate(nil)
         // terminate may be cancelled by workspace preservation; never leave a
@@ -127,4 +174,14 @@ import Observation
             defaults.set(error.localizedDescription, forKey: "updates.lastInstallError")
         }
     }
+}
+
+struct UpdatePrompt: Identifiable, Equatable {
+    var id: String { tag }
+    let tag: String
+    let title: String?
+    let notes: String?
+    let releaseURL: URL?
+    let publishedAt: Date?
+    var version: String { tag.hasPrefix("v") ? String(tag.dropFirst()) : tag }
 }

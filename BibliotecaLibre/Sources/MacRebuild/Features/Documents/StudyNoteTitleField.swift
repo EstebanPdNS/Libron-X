@@ -28,7 +28,7 @@ struct StudyNoteTitleField: View {
     let noteID: UUID
     let destination: BibleReferencePersonalDestination?
     let navigationID: UUID
-    @State private var appliedID: UUID?
+    @RebuildViewState private var appliedID: UUID?
     @FocusState private var focused: Bool
     var body: some View {
         TextField(L("Título de la nota"), text: $title).macInputStyle().focused($focused)

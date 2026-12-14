@@ -69,6 +69,9 @@ struct StudyDesktop: View {
         .sheet(isPresented: $updater.showsPanel) {
             UpdatePanel(workspace: workspace).modifier(AppInterfaceLanguage())
         }
+        .sheet(item: Binding(get: { updater.showsPanel ? nil : updater.prompt }, set: { if $0 == nil { updater.postpone() } })) { prompt in
+            UpdatePromptView(updater: updater, prompt: prompt).modifier(AppInterfaceLanguage())
+        }
         .toolbar {
             if workspace.focusedReader != nil {
                 ToolbarItem(placement: .navigation) {

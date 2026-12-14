@@ -19,12 +19,19 @@ struct ResourceDownloadRow: Identifiable {
     private(set) var status = ""
     private(set) var error: String?
     private(set) var result: ResourceDownloadResult?
+    /// LX3 catalog awaiting the user's choice of languages, types and resources.
+    private(set) var catalog: ResourceCatalog?
+    var selection: Set<String> = []
+    private(set) var installedIDs: Set<String> = []
+    @ObservationIgnored private var catalogCode: ResourceCatalogCode?
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var indices: [String: Int] = [:]
     var finishedCount: Int { rows.filter { $0.outcome != nil }.count }
     func start(in root: URL, didChange: @escaping @MainActor (Set<String>) -> Void) {
         guard !isBusy else { return }
+        if ResourceCatalogCode.isCatalogCode(codeText) { openCatalog(in: root); return }
+        catalog = nil
         let code: ResourceDownloadCode
         do { code = try ResourceDownloadCode.decode(codeText) }
         catch { self.error = error.localizedDescription; return }
@@ -50,6 +57,73 @@ struct ResourceDownloadRow: Identifiable {
         }
     }
     func cancel() { task?.cancel() }
+
+    // MARK: LX3 catalogs
+    private static var cacheDirectory: URL {
+        FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("org.libronx.mac.rebuild/resource-downloads", isDirectory: true)
+    }
+    private func openCatalog(in root: URL) {
+        let code: ResourceCatalogCode
+        do { code = try ResourceCatalogCode.decode(codeText) }
+        catch { self.error = error.localizedDescription; return }
+        generation += 1; let token = generation
+        rows = []; indices = [:]; collectionTitle = ""; result = nil; error = nil; catalog = nil; selection = []
+        isBusy = true; status = "Abriendo el catálogo cifrado…"
+        let installer = ResourcePackageInstaller(root: root, cache: Self.cacheDirectory)
+        task = Task { [weak self] in
+            do {
+                let catalog = try await installer.fetchCatalog(code)
+                let installed = await installer.installedIDs()
+                guard let self, self.generation == token else { return }
+                self.catalogCode = code; self.catalog = catalog; self.installedIDs = installed
+                self.collectionTitle = catalog.title
+                self.selection = Set(catalog.resources.filter { !$0.hidden && !installed.contains($0.id) }.map(\.id))
+                self.status = ""; self.isBusy = false
+            } catch {
+                guard let self, self.generation == token else { return }
+                self.isBusy = false; self.status = ""
+                self.error = error is CancellationError ? nil : error.localizedDescription
+            }
+        }
+    }
+    func closeCatalog() {
+        guard !isBusy else { return }
+        catalog = nil; selection = []; catalogCode = nil; status = ""; error = nil
+    }
+    func installSelection(in root: URL, didChange: @escaping @MainActor (Set<String>) -> Void) {
+        guard !isBusy, let catalog, !selection.isEmpty else { return }
+        generation += 1; let token = generation
+        let selected = selection
+        rows = []; indices = [:]; result = nil; error = nil; isBusy = true
+        self.catalog = nil
+        status = "Preparando la descarga…"
+        let installer = ResourcePackageInstaller(root: root, cache: Self.cacheDirectory)
+        task = Task { [weak self] in
+            var hidden: Set<String> = []
+            do {
+                let result = try await installer.install(catalog, selected: selected) { [weak self] event in
+                    await self?.receive(event, generation: token)
+                }
+                hidden = result.hiddenIDs
+                guard let self, self.generation == token else { return }
+                self.result = result; self.status = "Descarga finalizada"
+            } catch is CancellationError { self?.status = "Descarga cancelada. Puedes volver a usar el mismo código para continuar." }
+            catch { self?.error = error.localizedDescription; self?.status = "No se pudo completar la descarga" }
+            guard let self, self.generation == token else { return }
+            self.isBusy = false
+            didChange(hidden)
+        }
+    }
+    var visibleResources: [ResourceCatalogEntry] { catalog?.resources.filter { !$0.hidden } ?? [] }
+    /// Selected resources plus required dependencies, as they will be downloaded.
+    var plannedDownload: (count: Int, bytes: Int64) {
+        guard let catalog else { return (0, 0) }
+        let plan = catalog.plan(for: selection).filter { !installedIDs.contains($0.id) || selection.contains($0.id) }
+        return (plan.filter { !$0.hidden }.count, plan.reduce(0) { $0 + $1.downloadBytes })
+    }
+    func setSelected(_ ids: [String], _ selected: Bool) {
+        if selected { selection.formUnion(ids) } else { selection.subtract(ids) }
+    }
     private func receive(_ event: ResourceDownloadEvent, generation token: Int) {
         guard token == generation else { return }
         switch event {

@@ -2,8 +2,12 @@ import Foundation
 import CryptoKit
 import LibronixCore
 
+struct ResourceDownloadItem: Sendable {
+    let id: String
+    let title: String
+}
 enum ResourceDownloadEvent: Sendable {
-    case collection(String, [ResourceCollectionEntry])
+    case collection(String, [ResourceDownloadItem])
     case progress(String, Double, String)
     case finished(String, ResourceDownloadOutcome, String?)
 }
@@ -32,7 +36,7 @@ actor ResourcePackageInstaller {
         defer { try? fm.removeItem(at: manifestFile) }
         let manifest = try JSONDecoder().decode(ResourceCollectionManifest.self, from: code.open(Data(contentsOf: manifestFile)))
         try manifest.validate()
-        await event(.collection(manifest.title, manifest.resources))
+        await event(.collection(manifest.title, manifest.resources.map { ResourceDownloadItem(id: $0.id, title: $0.title) }))
         var result = ResourceDownloadResult()
         var catalog = try existingResources()
         for entry in manifest.resources {
@@ -114,7 +118,7 @@ actor ResourcePackageInstaller {
         }
         return result
     }
-    private func existingResources(excluding excludedID: String? = nil) throws -> [LibraryResource] {
+    func existingResources(excluding excludedID: String? = nil) throws -> [LibraryResource] {
         let fm = FileManager.default
         let catalogURL = root.appendingPathComponent("catalog.json")
         var values = (fm.fileExists(atPath: catalogURL.path) ? try LibronCatalog.load(from: root).resources : []).filter { $0.id != excludedID }

@@ -53,6 +53,11 @@ struct GitHubRelease: Decodable, Sendable {
     let draft: Bool
     let html_url: URL
     let assets: [Asset]
+    /// Release title and Markdown changelog, shown before the user accepts an update.
+    var name: String? = nil
+    var body: String? = nil
+    var published_at: String? = nil
+    var publishedDate: Date? { published_at.flatMap { try? Date($0, strategy: .iso8601) } }
     var version: ReleaseVersion? { ReleaseVersion(tag_name) }
     var appAsset: Asset? {
         assets.first { $0.name == "Libron-X-\(tag_name).zip" && Self.trustedAssetURL($0.browser_download_url) }

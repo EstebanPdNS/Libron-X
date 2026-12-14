@@ -5,6 +5,8 @@ struct PreparedUpdate: Codable, Sendable {
     let installedApp: URL
     let workDirectory: URL
     let tag: String
+    /// Changelog retained with a staged update so a later launch can still show it.
+    var notes: String? = nil
     var helper: URL { workDirectory.appendingPathComponent("install.sh") }
     var backup: URL { installedApp.deletingLastPathComponent().appendingPathComponent(".Libron-X-previous-\(workDirectory.lastPathComponent).app") }
     // Paths are positional arguments, never interpolated shell source.

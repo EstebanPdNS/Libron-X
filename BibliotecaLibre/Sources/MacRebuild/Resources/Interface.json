@@ -17281,5 +17281,116 @@
     "pt": "A fonte guardada requer uma versão compatível do ficheiro de memorização.",
     "ur": "محفوظ شدہ ماخذ کے لیے حفظ کی فائل کا موافق نسخہ درکار ہے۔",
     "zh-Hans": "保存的来源需要兼容版本的背诵文件。"
+  },
+  "Abriendo el catálogo cifrado…": {
+    "ar": "جارٍ فتح الفهرس المشفّر…", "bn": "এনক্রিপ্ট করা ক্যাটালগ খোলা হচ্ছে…", "en": "Opening the encrypted catalog…", "es": "Abriendo el catálogo cifrado…", "fr": "Ouverture du catalogue chiffré…", "hi": "एन्क्रिप्टेड कैटलॉग खोला जा रहा है…", "id": "Membuka katalog terenkripsi…", "pt": "Abrindo o catálogo criptografado…", "ur": "خفیہ کردہ کیٹلاگ کھولا جا رہا ہے…", "zh-Hans": "正在打开加密目录…"
+  },
+  "Actualizar ahora": {
+    "ar": "التحديث الآن", "bn": "এখনই আপডেট করুন", "en": "Update now", "es": "Actualizar ahora", "fr": "Mettre à jour maintenant", "hi": "अभी अपडेट करें", "id": "Perbarui sekarang", "pt": "Atualizar agora", "ur": "ابھی اپ ڈیٹ کریں", "zh-Hans": "立即更新"
+  },
+  "Aviso al iniciar cuando hay una versión nueva, con sus novedades y la opción de actualizar ahora, más tarde u omitirla.": {
+    "ar": "تنبيه عند التشغيل بوجود إصدار جديد مع ملاحظاته وخيار التحديث الآن أو لاحقًا أو تخطيه.", "bn": "চালু হলে নতুন সংস্করণের বিজ্ঞপ্তি ও পরিবর্তনের তালিকা, এখনই বা পরে আপডেট অথবা এড়িয়ে যাওয়ার বিকল্পসহ।", "en": "At launch, Libron-X announces a new version with its release notes and lets you update now, later or skip it.", "es": "Aviso al iniciar cuando hay una versión nueva, con sus novedades y la opción de actualizar ahora, más tarde u omitirla.", "fr": "Au démarrage, Libron-X annonce une nouvelle version avec ses nouveautés et propose de mettre à jour maintenant, plus tard ou de l’ignorer.", "hi": "शुरू होने पर नए संस्करण की सूचना, उसके बदलावों के साथ, और अभी, बाद में अपडेट करने या छोड़ने का विकल्प।", "id": "Saat dibuka, Libron-X memberi tahu versi baru beserta catatan perubahannya, dengan pilihan perbarui sekarang, nanti, atau lewati.", "pt": "Aviso ao iniciar quando há uma nova versão, com as novidades e a opção de atualizar agora, mais tarde ou ignorá-la.", "ur": "شروع ہونے پر نئے ورژن کی اطلاع، اس کی تبدیلیوں کے ساتھ، اور ابھی، بعد میں اپ ڈیٹ کرنے یا چھوڑنے کا اختیار۔", "zh-Hans": "启动时提示新版本并显示更新说明，可选择立即更新、稍后更新或跳过。"
+  },
+  "Buscar recursos": {
+    "ar": "البحث في الموارد", "bn": "রিসোর্স খুঁজুন", "en": "Search resources", "es": "Buscar recursos", "fr": "Rechercher des ressources", "hi": "संसाधन खोजें", "id": "Cari sumber daya", "pt": "Pesquisar recursos", "ur": "وسائل تلاش کریں", "zh-Hans": "搜索资源"
+  },
+  "Comprobando archivos instalados…": {
+    "ar": "جارٍ فحص الملفات المثبّتة…", "bn": "ইনস্টল করা ফাইল যাচাই করা হচ্ছে…", "en": "Checking installed files…", "es": "Comprobando archivos instalados…", "fr": "Vérification des fichiers installés…", "hi": "इंस्टॉल की गई फ़ाइलें जाँची जा रही हैं…", "id": "Memeriksa berkas yang terpasang…", "pt": "Verificando arquivos instalados…", "ur": "انسٹال شدہ فائلیں جانچی جا رہی ہیں…", "zh-Hans": "正在检查已安装的文件…"
+  },
+  "Concordancias": {
+    "ar": "فهارس الكتاب المقدس", "bn": "কনকর্ড্যান্স", "en": "Concordances", "es": "Concordancias", "fr": "Concordances", "hi": "अनुक्रमणिकाएँ", "id": "Konkordansi", "pt": "Concordâncias", "ur": "کنکورڈنس", "zh-Hans": "经文索引"
+  },
+  "Códigos de descarga LX3 para catálogos cifrados alojados en Catbox.": {
+    "ar": "رموز تنزيل LX3 لفهارس مشفّرة مستضافة على Catbox.", "bn": "Catbox-এ রাখা এনক্রিপ্ট করা ক্যাটালগের জন্য LX3 ডাউনলোড কোড।", "en": "LX3 download codes for encrypted catalogs hosted on Catbox.", "es": "Códigos de descarga LX3 para catálogos cifrados alojados en Catbox.", "fr": "Codes de téléchargement LX3 pour des catalogues chiffrés hébergés sur Catbox.", "hi": "Catbox पर होस्ट किए गए एन्क्रिप्टेड कैटलॉग के लिए LX3 डाउनलोड कोड।", "id": "Kode unduhan LX3 untuk katalog terenkripsi yang disimpan di Catbox.", "pt": "Códigos de download LX3 para catálogos criptografados hospedados no Catbox.", "ur": "Catbox پر رکھے گئے خفیہ کیٹلاگ کے لیے LX3 ڈاؤن لوڈ کوڈ۔", "zh-Hans": "适用于托管在 Catbox 上的加密目录的 LX3 下载代码。"
+  },
+  "Descargando…": {
+    "ar": "جارٍ التنزيل…", "bn": "ডাউনলোড হচ্ছে…", "en": "Downloading…", "es": "Descargando…", "fr": "Téléchargement…", "hi": "डाउनलोड हो रहा है…", "id": "Mengunduh…", "pt": "Baixando…", "ur": "ڈاؤن لوڈ ہو رہا ہے…", "zh-Hans": "正在下载…"
+  },
+  "Descargar e instalar": {
+    "ar": "تنزيل وتثبيت", "bn": "ডাউনলোড ও ইনস্টল করুন", "en": "Download and install", "es": "Descargar e instalar", "fr": "Télécharger et installer", "hi": "डाउनलोड और इंस्टॉल करें", "id": "Unduh dan pasang", "pt": "Baixar e instalar", "ur": "ڈاؤن لوڈ اور انسٹال کریں", "zh-Hans": "下载并安装"
+  },
+  "Descifrando y verificando…": {
+    "ar": "جارٍ فك التشفير والتحقق…", "bn": "ডিক্রিপ্ট ও যাচাই করা হচ্ছে…", "en": "Decrypting and verifying…", "es": "Descifrando y verificando…", "fr": "Déchiffrement et vérification…", "hi": "डिक्रिप्ट और सत्यापित किया जा रहा है…", "id": "Mendekripsi dan memverifikasi…", "pt": "Descriptografando e verificando…", "ur": "ڈی کرپٹ اور تصدیق کی جا رہی ہے…", "zh-Hans": "正在解密并验证…"
+  },
+  "Devocionales": {
+    "ar": "التأملات", "bn": "ভক্তিমূলক পাঠ", "en": "Devotionals", "es": "Devocionales", "fr": "Méditations", "hi": "भक्ति पाठ", "id": "Renungan", "pt": "Devocionais", "ur": "عبادتی مطالعے", "zh-Hans": "灵修读物"
+  },
+  "Elegir recursos por idioma, tipo o uno a uno antes de descargar; solo se instala lo marcado.": {
+    "ar": "اختيار الموارد حسب اللغة أو النوع أو كلٍّ على حدة قبل التنزيل؛ ولا يُثبَّت إلا ما تحدده.", "bn": "ডাউনলোডের আগে ভাষা, ধরন বা একে একে রিসোর্স বেছে নিন; শুধু চিহ্নিতগুলোই ইনস্টল হয়।", "en": "Choose resources by language, type or one by one before downloading; only ticked items are installed.", "es": "Elegir recursos por idioma, tipo o uno a uno antes de descargar; solo se instala lo marcado.", "fr": "Choisissez les ressources par langue, par type ou une à une avant le téléchargement ; seuls les éléments cochés sont installés.", "hi": "डाउनलोड से पहले भाषा, प्रकार या एक-एक करके संसाधन चुनें; केवल चिह्नित ही इंस्टॉल होते हैं।", "id": "Pilih sumber daya menurut bahasa, jenis, atau satu per satu sebelum mengunduh; hanya yang dicentang yang dipasang.", "pt": "Escolha recursos por idioma, tipo ou um a um antes de baixar; só o que for marcado é instalado.", "ur": "ڈاؤن لوڈ سے پہلے زبان، قسم یا ایک ایک کر کے وسائل منتخب کریں؛ صرف نشان زدہ انسٹال ہوتے ہیں۔", "zh-Hans": "下载前可按语言、类型或逐个选择资源；只安装勾选的内容。"
+  },
+  "Elige los idiomas, tipos o recursos que quieres descargar. Solo se descargará e instalará lo que marques.": {
+    "ar": "اختر اللغات أو الأنواع أو الموارد التي تريد تنزيلها. سيُنزَّل ويُثبَّت ما تحدده فقط.", "bn": "যে ভাষা, ধরন বা রিসোর্স ডাউনলোড করতে চান তা বেছে নিন। শুধু চিহ্নিতগুলোই ডাউনলোড ও ইনস্টল হবে।", "en": "Choose the languages, types or resources you want. Only what you tick is downloaded and installed.", "es": "Elige los idiomas, tipos o recursos que quieres descargar. Solo se descargará e instalará lo que marques.", "fr": "Choisissez les langues, types ou ressources à télécharger. Seuls les éléments cochés sont téléchargés et installés.", "hi": "वे भाषाएँ, प्रकार या संसाधन चुनें जिन्हें आप डाउनलोड करना चाहते हैं। केवल चिह्नित सामग्री डाउनलोड और इंस्टॉल होगी।", "id": "Pilih bahasa, jenis, atau sumber daya yang ingin diunduh. Hanya yang Anda centang yang diunduh dan dipasang.", "pt": "Escolha os idiomas, tipos ou recursos que deseja baixar. Somente o que você marcar será baixado e instalado.", "ur": "وہ زبانیں، اقسام یا وسائل منتخب کریں جو آپ ڈاؤن لوڈ کرنا چاہتے ہیں۔ صرف نشان زدہ چیزیں ڈاؤن لوڈ اور انسٹال ہوں گی۔", "zh-Hans": "选择要下载的语言、类型或资源。只会下载并安装你勾选的内容。"
+  },
+  "Esta versión no incluye notas de cambios.": {
+    "ar": "لا يتضمن هذا الإصدار ملاحظات التغييرات.", "bn": "এই সংস্করণে পরিবর্তনের নোট নেই।", "en": "This version has no release notes.", "es": "Esta versión no incluye notas de cambios.", "fr": "Cette version ne comporte pas de notes de version.", "hi": "इस संस्करण में बदलावों के नोट्स नहीं हैं।", "id": "Versi ini tidak memiliki catatan perubahan.", "pt": "Esta versão não inclui notas de alterações.", "ur": "اس ورژن میں تبدیلیوں کے نوٹس شامل نہیں ہیں۔", "zh-Hans": "此版本没有更新说明。"
+  },
+  "Gramáticas": {
+    "ar": "كتب القواعد", "bn": "ব্যাকরণ", "en": "Grammars", "es": "Gramáticas", "fr": "Grammaires", "hi": "व्याकरण", "id": "Tata bahasa", "pt": "Gramáticas", "ur": "گرامر", "zh-Hans": "语法书"
+  },
+  "Has omitido esta versión.": {
+    "ar": "لقد تخطيت هذا الإصدار.", "bn": "আপনি এই সংস্করণটি এড়িয়ে গেছেন।", "en": "You skipped this version.", "es": "Has omitido esta versión.", "fr": "Vous avez ignoré cette version.", "hi": "आपने यह संस्करण छोड़ दिया है।", "id": "Anda melewati versi ini.", "pt": "Você ignorou esta versão.", "ur": "آپ نے یہ ورژن چھوڑ دیا ہے۔", "zh-Hans": "你已跳过此版本。"
+  },
+  "Idioma sin especificar": {
+    "ar": "لغة غير محددة", "bn": "অনির্ধারিত ভাষা", "en": "Unspecified language", "es": "Idioma sin especificar", "fr": "Langue non précisée", "hi": "अनिर्दिष्ट भाषा", "id": "Bahasa tidak ditentukan", "pt": "Idioma não especificado", "ur": "غیر متعین زبان", "zh-Hans": "未指定语言"
+  },
+  "Instalado": {
+    "ar": "مثبّت", "bn": "ইনস্টল করা", "en": "Installed", "es": "Instalado", "fr": "Installé", "hi": "इंस्टॉल है", "id": "Terpasang", "pt": "Instalado", "ur": "انسٹال شدہ", "zh-Hans": "已安装"
+  },
+  "Instalando…": {
+    "ar": "جارٍ التثبيت…", "bn": "ইনস্টল হচ্ছে…", "en": "Installing…", "es": "Instalando…", "fr": "Installation…", "hi": "इंस्टॉल हो रहा है…", "id": "Memasang…", "pt": "Instalando…", "ur": "انسٹال ہو رہا ہے…", "zh-Hans": "正在安装…"
+  },
+  "La actualización está lista. Libron-X se reiniciará para instalarla.": {
+    "ar": "التحديث جاهز. سيُعاد تشغيل Libron-X لتثبيته.", "bn": "আপডেট প্রস্তুত। এটি ইনস্টল করতে Libron-X আবার চালু হবে।", "en": "The update is ready. Libron-X will restart to install it.", "es": "La actualización está lista. Libron-X se reiniciará para instalarla.", "fr": "La mise à jour est prête. Libron-X redémarrera pour l’installer.", "hi": "अपडेट तैयार है। इसे इंस्टॉल करने के लिए Libron-X फिर से शुरू होगा।", "id": "Pembaruan siap. Libron-X akan dimulai ulang untuk memasangnya.", "pt": "A atualização está pronta. O Libron-X será reiniciado para instalá-la.", "ur": "اپ ڈیٹ تیار ہے۔ اسے انسٹال کرنے کے لیے Libron-X دوبارہ شروع ہوگا۔", "zh-Hans": "更新已准备就绪。Libron-X 将重新启动以完成安装。"
+  },
+  "Libron-X {version} está disponible. Tienes la versión {installed}.": {
+    "ar": "‏Libron-X {version} متاح الآن. لديك الإصدار {installed}.", "bn": "Libron-X {version} উপলব্ধ। আপনার কাছে সংস্করণ {installed} আছে।", "en": "Libron-X {version} is available. You have version {installed}.", "es": "Libron-X {version} está disponible. Tienes la versión {installed}.", "fr": "Libron-X {version} est disponible. Vous avez la version {installed}.", "hi": "Libron-X {version} उपलब्ध है। आपके पास संस्करण {installed} है।", "id": "Libron-X {version} sudah tersedia. Versi Anda saat ini {installed}.", "pt": "O Libron-X {version} está disponível. Você tem a versão {installed}.", "ur": "Libron-X {version} دستیاب ہے۔ آپ کے پاس ورژن {installed} ہے۔", "zh-Hans": "Libron-X {version} 现已推出。你当前的版本是 {installed}。"
+  },
+  "Libros y monografías": {
+    "ar": "الكتب والدراسات", "bn": "বই ও মনোগ্রাফ", "en": "Books and monographs", "es": "Libros y monografías", "fr": "Livres et monographies", "hi": "पुस्तकें और मोनोग्राफ", "id": "Buku dan monografi", "pt": "Livros e monografias", "ur": "کتابیں اور مونوگراف", "zh-Hans": "书籍与专著"
+  },
+  "Léxicos": {
+    "ar": "المعاجم اللغوية", "bn": "অভিধান (লেক্সিকন)", "en": "Lexicons", "es": "Léxicos", "fr": "Lexiques", "hi": "शब्दकोश (लेक्सिकॉन)", "id": "Leksikon", "pt": "Léxicos", "ur": "لغات", "zh-Hans": "词典"
+  },
+  "Manuales y cursos": {
+    "ar": "الأدلة والدورات", "bn": "ম্যানুয়াল ও কোর্স", "en": "Manuals and courses", "es": "Manuales y cursos", "fr": "Manuels et cours", "hi": "पुस्तिकाएँ और पाठ्यक्रम", "id": "Panduan dan kursus", "pt": "Manuais e cursos", "ur": "کتابچے اور کورسز", "zh-Hans": "手册与课程"
+  },
+  "Más tarde": {
+    "ar": "لاحقًا", "bn": "পরে", "en": "Later", "es": "Más tarde", "fr": "Plus tard", "hi": "बाद में", "id": "Nanti", "pt": "Mais tarde", "ur": "بعد میں", "zh-Hans": "稍后"
+  },
+  "Novedades": {
+    "ar": "الجديد", "bn": "নতুন কী আছে", "en": "What’s new", "es": "Novedades", "fr": "Nouveautés", "hi": "नया क्या है", "id": "Yang baru", "pt": "Novidades", "ur": "نیا کیا ہے", "zh-Hans": "新功能"
+  },
+  "Nueva versión de Libron-X": {
+    "ar": "إصدار جديد من Libron-X", "bn": "Libron-X-এর নতুন সংস্করণ", "en": "New version of Libron-X", "es": "Nueva versión de Libron-X", "fr": "Nouvelle version de Libron-X", "hi": "Libron-X का नया संस्करण", "id": "Versi baru Libron-X", "pt": "Nova versão do Libron-X", "ur": "Libron-X کا نیا ورژن", "zh-Hans": "Libron-X 新版本"
+  },
+  "Omitir esta versión": {
+    "ar": "تخطي هذا الإصدار", "bn": "এই সংস্করণ এড়িয়ে যান", "en": "Skip this version", "es": "Omitir esta versión", "fr": "Ignorer cette version", "hi": "इस संस्करण को छोड़ें", "id": "Lewati versi ini", "pt": "Ignorar esta versão", "ur": "یہ ورژن چھوڑ دیں", "zh-Hans": "跳过此版本"
+  },
+  "Otros recursos": {
+    "ar": "موارد أخرى", "bn": "অন্যান্য রিসোর্স", "en": "Other resources", "es": "Otros recursos", "fr": "Autres ressources", "hi": "अन्य संसाधन", "id": "Sumber daya lain", "pt": "Outros recursos", "ur": "دیگر وسائل", "zh-Hans": "其他资源"
+  },
+  "Preparando la descarga…": {
+    "ar": "جارٍ تحضير التنزيل…", "bn": "ডাউনলোড প্রস্তুত করা হচ্ছে…", "en": "Preparing the download…", "es": "Preparando la descarga…", "fr": "Préparation du téléchargement…", "hi": "डाउनलोड तैयार किया जा रहा है…", "id": "Menyiapkan unduhan…", "pt": "Preparando o download…", "ur": "ڈاؤن لوڈ تیار کیا جا رہا ہے…", "zh-Hans": "正在准备下载…"
+  },
+  "Recursos cifrados por partes, con verificación de cada archivo y descarga reanudable.": {
+    "ar": "موارد مشفّرة على أجزاء مع التحقق من كل ملف واستئناف التنزيل.", "bn": "অংশে ভাগ করা এনক্রিপ্টেড রিসোর্স, প্রতিটি ফাইল যাচাই এবং পুনরায় শুরুযোগ্য ডাউনলোড।", "en": "Resources are encrypted in parts, every file is verified and downloads can resume.", "es": "Recursos cifrados por partes, con verificación de cada archivo y descarga reanudable.", "fr": "Ressources chiffrées par parties, avec vérification de chaque fichier et reprise du téléchargement.", "hi": "संसाधन भागों में एन्क्रिप्ट, हर फ़ाइल का सत्यापन और फिर से शुरू होने वाला डाउनलोड।", "id": "Sumber daya dienkripsi per bagian, setiap berkas diverifikasi, dan unduhan dapat dilanjutkan.", "pt": "Recursos criptografados em partes, com verificação de cada arquivo e download retomável.", "ur": "حصوں میں خفیہ کردہ وسائل، ہر فائل کی تصدیق اور دوبارہ شروع ہونے والا ڈاؤن لوڈ۔", "zh-Hans": "资源分段加密，逐个文件校验，并支持断点续传。"
+  },
+  "Selección parcial": {
+    "ar": "محدد جزئيًا", "bn": "আংশিক নির্বাচিত", "en": "Partly selected", "es": "Selección parcial", "fr": "Sélection partielle", "hi": "आंशिक रूप से चयनित", "id": "Sebagian dipilih", "pt": "Seleção parcial", "ur": "جزوی طور پر منتخب", "zh-Hans": "部分选中"
+  },
+  "Sermones y bosquejos": {
+    "ar": "العظات والمخططات", "bn": "উপদেশ ও রূপরেখা", "en": "Sermons and outlines", "es": "Sermones y bosquejos", "fr": "Sermons et plans", "hi": "उपदेश और रूपरेखाएँ", "id": "Khotbah dan kerangka", "pt": "Sermões e esboços", "ur": "خطبات اور خاکے", "zh-Hans": "讲道与提纲"
+  },
+  "Ver en GitHub": {
+    "ar": "عرض على GitHub", "bn": "GitHub-এ দেখুন", "en": "View on GitHub", "es": "Ver en GitHub", "fr": "Voir sur GitHub", "hi": "GitHub पर देखें", "id": "Lihat di GitHub", "pt": "Ver no GitHub", "ur": "GitHub پر دیکھیں", "zh-Hans": "在 GitHub 上查看"
+  },
+  "Verificando e instalando…": {
+    "ar": "جارٍ التحقق والتثبيت…", "bn": "যাচাই ও ইনস্টল করা হচ্ছে…", "en": "Verifying and installing…", "es": "Verificando e instalando…", "fr": "Vérification et installation…", "hi": "सत्यापित और इंस्टॉल किया जा रहा है…", "id": "Memverifikasi dan memasang…", "pt": "Verificando e instalando…", "ur": "تصدیق اور انسٹال کیا جا رہا ہے…", "zh-Hans": "正在验证并安装…"
+  },
+  "Volver": {
+    "ar": "رجوع", "bn": "ফিরে যান", "en": "Back", "es": "Volver", "fr": "Retour", "hi": "वापस", "id": "Kembali", "pt": "Voltar", "ur": "واپس", "zh-Hans": "返回"
+  },
+  "{count} recursos · {size}": {
+    "ar": "{count} موارد · {size}", "bn": "{count}টি রিসোর্স · {size}", "en": "{count} resources · {size}", "es": "{count} recursos · {size}", "fr": "{count} ressources · {size}", "hi": "{count} संसाधन · {size}", "id": "{count} sumber daya · {size}", "pt": "{count} recursos · {size}", "ur": "{count} وسائل · {size}", "zh-Hans": "{count} 个资源 · {size}"
   }
 }
